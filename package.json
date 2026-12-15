@@ -1,0 +1,13 @@
+{
+  "name": "balance-block-leaderboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node leaderboard.mjs",
+    "dev": "node leaderboard.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

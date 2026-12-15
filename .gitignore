@@ -1,0 +1,4 @@
+leaderboard-data.json
+*.tmp
+node_modules/
+
