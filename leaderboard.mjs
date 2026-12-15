@@ -3,6 +3,7 @@
  * GET  /api/leaderboard
  * POST /api/leaderboard  { playerId, name, score, height }
  * GET  /health
+ * GET  /privacy
  *
  * Ortam:
  *   PORT              — dinleme portu (Render/Railway/Fly otomatik verir)
@@ -140,6 +141,20 @@ const server = http.createServer(async (req, res) => {
 
   if (url === "/health" || url === "/") {
     send(res, 200, { ok: true, service: "balance-block-leaderboard" });
+    return;
+  }
+
+  if (url === "/privacy" || url === "/privacy.html") {
+    try {
+      const html = fs.readFileSync(path.join(__dirname, "privacy.html"), "utf8");
+      res.writeHead(200, {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "public, max-age=300",
+      });
+      res.end(html);
+    } catch {
+      send(res, 404, { error: "privacy missing" });
+    }
     return;
   }
 
